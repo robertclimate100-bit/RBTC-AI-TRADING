@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10121d">
+<title>RBTC AVIATOR AI</title>
+<style>
+:root{color-scheme:dark;--bg:#10121d;--panel:#191d2c;--muted:#a7aec3;--red:#ff4b65;--green:#39d98a;--gold:#ffc857}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#29304b 0,#10121d 48%);color:#f5f6fb;font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:760px;margin:auto;padding:26px 16px 48px}.top{text-align:center;padding:18px 0 24px}.logo{display:inline-flex;align-items:center;gap:9px;font-weight:900;letter-spacing:1.5px;color:#fff}.plane{font-size:27px;color:var(--red)}h1{font-size:clamp(27px,7vw,42px);margin:12px 0 6px;letter-spacing:1px}.sub{color:var(--muted);margin:0}
+.panel{background:linear-gradient(145deg,#20263a,#171b29);border:1px solid #343b55;border-radius:20px;padding:22px;box-shadow:0 18px 50px #0005;margin:16px 0}
+.label{font-size:12px;letter-spacing:1.6px;color:var(--muted);font-weight:800}.mult{font-size:clamp(52px,15vw,82px);font-weight:900;line-height:1.1;text-align:center;margin:16px 0;color:var(--gold);font-variant-numeric:tabular-nums}.status{text-align:center;color:var(--muted);font-size:14px;min-height:22px}
+button{width:100%;border:0;border-radius:13px;padding:16px 18px;background:linear-gradient(90deg,#ff4562,#ff7655);color:white;font-size:16px;font-weight:900;letter-spacing:.5px;margin-top:20px;cursor:pointer}button:disabled{opacity:.65}
+.note{font-size:13px;line-height:1.55;color:#c3c9d8;background:#111522;border:1px solid #343b55;border-radius:12px;padding:13px;margin-top:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:#111522;border:1px solid #30364d;border-radius:14px;padding:15px}.tile strong{display:block;font-size:22px;margin-top:5px}.green{color:var(--green)}.yellow{color:var(--gold)}.red{color:var(--red)}
+.history{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{background:#292f43;border:1px solid #3a425d;border-radius:20px;padding:7px 11px;font-size:13px;font-weight:800}
+footer{text-align:center;color:#8992aa;font-size:12px;line-height:1.6;padding:14px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top"><div class="logo"><span class="plane">✈</span> RBTC <span>AVIATOR AI</span></div><h1>AVIATOR SIGNAL DEMO</h1><p class="sub">A simple practice dashboard — not a real prediction service</p></header>
+<section class="panel">
+<div class="label">PRACTICE ESTIMATE</div>
+<div class="mult" id="mult">--.--x</div>
+<div class="status" id="status" aria-live="polite">Tap below to generate a demo estimate</div>
+<button id="generate">GENERATE DEMO SIGNAL</button>
+<div class="note"><strong>Important:</strong> Aviator rounds are random. This demo generates arbitrary practice values from code; it does not read the game, access live round data, or predict the next result. Never treat a value as a reason to bet.</div>
+</section>
+<section class="panel">
+<div class="label">DEMO INDICATORS</div>
+<div class="grid" style="margin-top:14px">
+<div class="tile"><span class="label">SIGNAL LABEL</span><strong id="signal" class="yellow">WAIT</strong></div>
+<div class="tile"><span class="label">DEMO RANGE</span><strong id="range">—</strong></div>
+</div>
+</section>
+<section class="panel">
+<div class="label">RECENT DEMO VALUES</div>
+<div class="history" id="history"><span class="status">No demo values yet</span></div>
+</section>
+<footer>RBTC AVIATOR AI · Educational demo only · No connection to Spribe, Aviator, or any betting platform.</footer>
+</main>
+<script>
+const button=document.getElementById('generate');
+const mult=document.getElementById('mult');
+const status=document.getElementById('status');
+const signal=document.getElementById('signal');
+const range=document.getElementById('range');
+const history=document.getElementById('history');
+let values=[];
+button.addEventListener('click',()=>{
+ button.disabled=true;status.textContent='Generating a practice value…';
+ window.setTimeout(()=>{
+  const n=1+Math.random()*9;
+  const v=Number(n.toFixed(2));
+  mult.textContent=v.toFixed(2)+'x';
+  const band=v<1.8?'LOW':v<4?'MEDIUM':'HIGH';
+  signal.textContent=band;
+  signal.className=v<1.8?'red':v<4?'yellow':'green';
+  range.textContent=v<1.8?'1.00–1.79x':v<4?'1.80–3.99x':'4.00x+';
+  status.textContent='Random demo value generated — not a forecast';
+  values.unshift(v.toFixed(2)+'x');values=values.slice(0,8);
+  history.innerHTML=values.map(x=>'<span class="chip">'+x+'</span>').join('');
+  button.disabled=false;
+ },450);
+});
+</script>
+</body>
+</html>
