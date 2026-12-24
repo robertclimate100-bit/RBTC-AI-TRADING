@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f"><title>RBTC AI Trading</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#111e30;--line:#26364d;--muted:#91a4bd;--green:#20d69a;--red:#ff6878;--blue:#69a8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#142a43 0,transparent 35%),var(--bg);color:#eef5ff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px max(5vw,18px);border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.08em}.brand span{color:var(--green)}.pill{border:1px solid #236c59;color:var(--green);padding:7px 12px;border-radius:99px;font-size:12px}
+main{max-width:1100px;margin:32px auto;padding:0 18px}.intro h1{font-size:clamp(28px,5vw,42px);margin:0 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}.card{background:linear-gradient(145deg,#14243a,#0e1a2b);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.value{font-size:27px;font-weight:750;margin-top:9px}.positive{color:var(--green)}.negative{color:var(--red)}.two{display:grid;grid-template-columns:1.35fr 1fr;gap:16px}.signal{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:14px;border-radius:12px;background:#0b1727}.tag{padding:6px 10px;border-radius:8px;background:#123e36;color:var(--green);font-weight:700;font-size:12px}label{display:block;color:var(--muted);font-size:13px;margin:14px 0 6px}input{width:100%;background:#081525;border:1px solid var(--line);border-radius:9px;padding:12px;color:white;font:inherit}button{margin-top:14px;width:100%;background:var(--green);border:0;color:#052219;font-weight:800;padding:12px;border-radius:10px;font:inherit;cursor:pointer}.result{margin-top:14px;padding:13px;background:#0b1727;border-radius:10px;line-height:1.7}.notice{margin:18px 0;padding:14px;border:1px solid #69572c;background:#302714;border-radius:12px;color:#f4d99a;font-size:13px}footer{text-align:center;color:var(--muted);padding:28px;font-size:12px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}header{padding:18px}.value{font-size:24px}}
+</style></head>
+<body>
+<header><div class="brand">RBTC <span>AI TRADING</span></div><div class="pill">● PAPER MODE</div></header>
+<main>
+<section class="intro"><h1>Trading command center</h1><div class="muted">A clean overview of your strategy, risk and simulated performance.</div></section>
+<div class="notice"><b>Demo only:</b> This dashboard does not connect to a broker or place live trades. Figures and signals below are illustrative until connected to a verified data feed.</div>
+<section class="grid">
+<div class="card"><div class="label">Demo account balance</div><div class="value" id="balance">$10,000.00</div><div class="muted">Simulated starting balance</div></div>
+<div class="card"><div class="label">Today's simulated P/L</div><div class="value positive" id="pnl">+$0.00</div><div class="muted">No real funds involved</div></div>
+<div class="card"><div class="label">Market watch</div><div class="value">XAUUSD</div><div class="muted">Gold / US Dollar · sample view</div></div>
+</section>
+<section class="two">
+<div class="card"><div class="label">Strategy status</div><div class="signal"><div><b>EMA crossover</b><div class="muted">10-period / 30-period · sample data</div></div><span class="tag">WAIT</span></div>
+<div class="muted">The strategy engine can produce BUY, SELL or WAIT signals from supplied price data. This page currently displays a placeholder status rather than a live market signal.</div>
+<div style="height:12px"></div><div class="label">Risk controls</div><div class="signal"><span>Default risk per trade</span><b>1%</b></div><div class="signal"><span>Maximum risk cap</span><b>2%</b></div></div>
+<div class="card"><div class="label">Position risk calculator</div><p class="muted">Estimate a risk budget using your account size and chosen risk percentage.</p>
+<label for="equity">Account balance ($)</label><input id="equity" type="number" min="0" step="0.01" value="10000">
+<label for="risk">Risk per trade (%) — maximum 2%</label><input id="risk" type="number" min="0" max="2" step="0.1" value="1">
+<button id="calc">Calculate risk budget</button><div class="result" id="result" aria-live="polite">Risk budget: <b>$100.00</b><br>Maximum allowed: $200.00</div>
+</div></section>
+</main><footer>RBTC AI TRADING · Risk-first tools · Paper trading only</footer>
+<script>
+const equity=document.getElementById('equity'),risk=document.getElementById('risk'),result=document.getElementById('result');
+function calculate(){const e=Number(equity.value),r=Number(risk.value);if(!Number.isFinite(e)||!Number.isFinite(r)||e<0||r<0){result.textContent='Enter valid non-negative values.';return}const allowed=Math.min(r,2);if(r>2)risk.value='2';const money=e*allowed/100;result.innerHTML='Risk budget: <b>$'+money.toFixed(2)+'</b><br>Maximum allowed: $'+(e*.02).toFixed(2)+(r>2?'<br><span style="color:#ffbd68">Risk capped at 2%.</span>':'')}
+document.getElementById('calc').addEventListener('click',calculate);calculate();
+</script></body></html>
