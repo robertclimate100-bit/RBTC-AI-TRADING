@@ -1,0 +1,4 @@
+
+# RBTC AI TRADING BOT
+# Current version uses Python standard library only.
+# Additional packages will be added when required.
